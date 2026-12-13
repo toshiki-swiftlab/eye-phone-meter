@@ -1,0 +1,28 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create dummy Secrets.swift
+        run: |
+          cat > EyePhoneMeter/Secrets.swift <<'EOF'
+          // CI用ダミー
+          enum Secrets {
+              // ここに必要な定数をダミー値で定義
+          }
+          EOF
+
+      - name: Build
+        run: |
+          xcodebuild build \
+            -project EyePhoneMeter.xcodeproj \
+            -scheme EyePhoneMeter \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO
