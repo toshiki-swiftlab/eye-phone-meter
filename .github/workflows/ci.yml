@@ -12,10 +12,10 @@ jobs:
 
       - name: Create dummy Secrets.swift
         run: |
-          cat > EyePhoneMeter/Secrets.swift <<'EOF'
+          mkdir -p EyePhoneMeter/Const
+          cat > EyePhoneMeter/Const/Secrets.swift <<'EOF'
           // CI用ダミー
           enum Secrets {
-              // ここに必要な定数をダミー値で定義
           }
           EOF
 
