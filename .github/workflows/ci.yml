@@ -16,6 +16,7 @@ jobs:
           cat > EyePhoneMeter/Const/Secrets.swift <<'EOF'
           // CI用ダミー
           enum Secrets {
+              static let amplitudeAPIKey = "dummy"
           }
           EOF
 
